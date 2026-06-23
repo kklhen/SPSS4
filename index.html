@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI时代职场生存图鉴——使用频率与知识焦虑感回归分析</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#0f1117;color:#e2ddd5;font-family:'Georgia',serif;line-height:1.75;overflow-x:hidden}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:72px 32px 48px;position:relative;overflow:hidden;background:#0f1117}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0F6E56,#1D9E75)}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:#1e2030}
+.eyebrow{font-family:'Arial',sans-serif;font-size:11px;letter-spacing:4px;color:#5a6a65;text-transform:uppercase;margin-bottom:28px}
+.hero-title{font-size:clamp(40px,7vw,72px);font-weight:700;line-height:1.05;color:#fff;margin-bottom:12px}
+.hero-title em{font-style:normal;color:#1D9E75}
+.hero-lead{font-size:clamp(14px,2vw,17px);color:#8a9990;line-height:1.7;margin-bottom:52px;max-width:560px;font-family:'Arial',sans-serif}
+.hero-lead strong{color:#c5c0b5;font-weight:600}
+
+/* 数字展示 */
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:36px}
+.hstat{border-left:3px solid #1D9E75;padding:4px 0 4px 18px}
+.hstat-val{font-size:clamp(36px,5vw,56px);font-weight:700;font-family:'Arial',sans-serif;line-height:1;color:#1D9E75}
+.hstat-val.neg{color:#E24B4A}
+.hstat-label{font-family:'Arial',sans-serif;font-size:11px;color:#5a6a65;letter-spacing:1px;margin-top:4px}
+.hero-meta{font-family:'Arial',sans-serif;font-size:11px;color:#3a4a45;border-top:1px solid #1e2030;padding-top:16px;line-height:2}
+
+/* ── LAYOUT ── */
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.section{padding:60px 0;border-top:1px solid #1a1e28}
+.sec-tag{font-family:'Arial',sans-serif;font-size:10px;letter-spacing:3px;color:#1D9E75;text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-size:clamp(20px,3vw,26px);font-weight:700;color:#e8e4dc;margin-bottom:18px;line-height:1.3}
+.body{font-size:clamp(14px,2vw,16px);color:#9a9690;line-height:1.85;margin-bottom:14px}
+.body strong{color:#e2ddd5;font-weight:600}
+.pullquote{border-left:3px solid #1D9E75;border-radius:0;padding:16px 22px;margin:24px 0;background:#111620}
+.pullquote p{font-size:clamp(14px,2vw,16px);color:#b8b4aa;line-height:1.7;font-style:italic}
+.pullquote p strong{color:#e2ddd5;font-style:normal}
+
+/* ── CORR TABLE ── */
+.corr-block{margin:24px 0}
+.corr-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #1a1e28}
+.corr-row:last-child{border-bottom:none}
+.corr-label{flex:1;font-size:14px;color:#9a9690;font-family:'Arial',sans-serif;line-height:1.4}
+.corr-label strong{color:#e2ddd5;display:block;font-size:13px}
+.corr-wrap{display:flex;align-items:center;gap:10px}
+.corr-bar-bg{width:100px;height:8px;background:#1a1e28;border-radius:4px;overflow:hidden}
+.corr-bar{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.corr-r{font-size:22px;font-weight:700;font-family:'Arial',sans-serif;min-width:72px;text-align:right}
+
+/* ── ANOVA ── */
+.anova-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}
+.anova-card{background:#111620;border:1px solid #1e2030;border-radius:10px;padding:18px 20px}
+.ac-industry{font-family:'Arial',sans-serif;font-size:12px;color:#5a6a65;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+.ac-mean{font-size:32px;font-weight:700;color:#e2ddd5;font-family:'Arial',sans-serif;line-height:1}
+.ac-sd{font-family:'Arial',sans-serif;font-size:12px;margin-top:6px}
+.ac-bar{height:4px;border-radius:2px;background:#1D9E75;margin-top:10px}
+.anova-verdict{grid-column:1/-1;background:#0a1a14;border:1.5px solid #1D9E75;border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px}
+.av-f{font-size:28px;font-weight:700;font-family:'Arial',sans-serif;color:#1D9E75}
+.av-desc{font-family:'Arial',sans-serif;font-size:13px;color:#8a9990;line-height:1.5}
+
+/* ── MODEL CARDS ── */
+.model-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.model-card{background:#111620;border:1px solid #1e2030;border-radius:10px;padding:20px}
+.model-card.accent{border-color:#1D9E75;border-width:2px}
+.mc-tag{font-family:'Arial',sans-serif;font-size:10px;color:#5a6a65;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.mc-r2{font-size:38px;font-weight:700;font-family:'Arial',sans-serif;line-height:1;color:#e2ddd5}
+.mc-delta{font-family:'Arial',sans-serif;font-size:13px;color:#1D9E75;margin-top:6px;font-weight:600}
+.mc-note{font-family:'Arial',sans-serif;font-size:12px;color:#5a6a65;margin-top:8px;line-height:1.5}
+
+/* ── BETA BARS ── */
+.beta-section{margin:24px 0}
+.beta-item{margin-bottom:18px}
+.beta-meta{display:flex;justify-content:space-between;align-items:baseline;font-family:'Arial',sans-serif;font-size:12px;color:#5a6a65;margin-bottom:6px}
+.beta-varname{font-size:13px;color:#9a9690}
+.beta-val{font-weight:700;font-size:14px}
+.beta-track{height:32px;background:#111620;border-radius:6px;position:relative;overflow:hidden;border:1px solid #1a1e28}
+.beta-fill{height:100%;border-radius:6px;transition:width 1.5s cubic-bezier(.16,1,.3,1);width:0}
+.beta-fill.teal{background:#0F6E56}
+.beta-fill.gray{background:#3a4a45}
+.beta-fill.amber{background:#854F0B}
+.beta-fill.muted{background:#1a1e28;border:1px dashed #2a3040}
+.beta-label{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:'Arial',sans-serif;font-size:12px;font-weight:700;color:#e2ddd5}
+
+/* ── VIF TABLE ── */
+.vif-block{background:#111620;border:1px solid #1e2030;border-radius:10px;padding:4px 20px;margin:24px 0}
+.vif-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #1a1e28}
+.vif-row:last-child{border-bottom:none}
+.vif-name{font-size:14px;color:#9a9690;font-family:'Arial',sans-serif}
+.vif-sub{font-size:11px;color:#3a4a45;font-family:'Arial',sans-serif;margin-top:2px}
+.vif-val{font-size:24px;font-weight:700;font-family:'Arial',sans-serif}
+.vif-ok{font-family:'Arial',sans-serif;font-size:10px;margin-top:2px;letter-spacing:1px}
+
+/* ── FINDINGS ── */
+.findings{margin:28px 0}
+.finding{display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.f-num{font-family:'Arial',sans-serif;font-size:11px;font-weight:700;color:#1D9E75;letter-spacing:2px;min-width:26px;padding-top:3px}
+.f-body{font-size:15px;color:#9a9690;line-height:1.75;font-family:'Arial',sans-serif}
+.f-body strong{color:#e2ddd5;font-weight:600}
+
+/* ── PORTRAIT CARDS ── */
+.portraits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.portrait{background:#111620;border:1px solid #1e2030;border-radius:10px;padding:18px 18px}
+.portrait-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
+.portrait-title{font-family:'Arial',sans-serif;font-size:13px;font-weight:700;color:#e2ddd5;margin-bottom:6px}
+.portrait-desc{font-family:'Arial',sans-serif;font-size:12px;color:#5a6a65;line-height:1.6}
+.portrait-tag{font-family:'Arial',sans-serif;font-size:10px;margin-top:10px;padding:3px 10px;border-radius:4px;display:inline-block;letter-spacing:1px}
+
+/* ── CONCLUSION ── */
+.conclusion{background:#0a1a14;border-top:3px solid #1D9E75;padding:64px 0}
+.footer{background:#080d10;padding:36px 0;border-top:1px solid #1a1e28}
+.footer-text{font-family:'Arial',sans-serif;font-size:11px;color:#2e3a35;line-height:2.2}
+
+/* ── DIVIDER ── */
+.chapter-div{display:flex;align-items:center;gap:16px;padding:0}
+.cd-line{flex:1;height:1px;background:#1a1e28}
+.cd-text{font-family:'Arial',sans-serif;font-size:10px;color:#2a3540;letter-spacing:3px;white-space:nowrap}
+
+/* ── STAT INLINE ── */
+.stat-inline{display:inline-flex;align-items:baseline;gap:6px;background:#111620;border:1px solid #1e2030;border-radius:6px;padding:4px 12px;font-family:'Arial',sans-serif;margin:2px}
+.si-val{font-size:18px;font-weight:700;color:#1D9E75}
+.si-label{font-size:11px;color:#5a6a65}
+
+@media(max-width:640px){
+  .hero{padding:56px 20px 36px}
+  .wrap{padding:0 18px}
+  .hero-stats{gap:20px}
+  .anova-grid,.model-row,.portraits{grid-template-columns:1fr}
+  .anova-verdict{flex-direction:column;gap:8px}
+  .corr-bar-bg{width:70px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="wrap" style="max-width:820px">
+    <div class="eyebrow">数据调查 · AI时代职场生存图鉴</div>
+    <h1 class="hero-title">用AI越多，<em>越焦虑</em><br>还是越自信？</h1>
+    <p class="hero-lead">500名职场人的数据告诉你：决定你"被替代焦虑"的，<strong>不是你用了多少小时AI，而是你觉得自己用得多熟练。</strong></p>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-val neg" id="h1">0.000</div>
+        <div class="hstat-label">AI熟练度×焦虑 皮尔逊r</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" id="h2">0.000</div>
+        <div class="hstat-label">AI变量增量 ΔR²</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-val" id="h3">0.000</div>
+        <div class="hstat-label">AI熟练度净效应 Beta</div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      N = 500 &nbsp;·&nbsp; IBM SPSS Statistics &nbsp;·&nbsp; 皮尔逊相关 + 单因素ANOVA + 分层多元线性回归<br>
+      因变量：知识与失业焦虑感得分（0–100分）
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHAPTER 1 ═══ -->
+<div class="wrap">
+<div class="section">
+  <div class="sec-tag">第一章 · 相关性扫描</div>
+  <h2 class="sec-title">两个负相关——用AI越多，焦虑反而越低？</h2>
+  <p class="body">皮尔逊相关检验（N=500，双尾）。三个核心变量两两检验，结果出人意料——两个AI变量与焦虑得分均呈<strong>显著负相关</strong>。</p>
+
+  <div class="corr-block" id="corrBlock">
+    <div class="corr-row">
+      <div class="corr-label">
+        <strong>每周AI使用时长 × 焦虑得分</strong>
+        p = .000 · 在0.01级别显著 **
+      </div>
+      <div class="corr-wrap">
+        <div class="corr-bar-bg"><div class="corr-bar" id="cb1" style="width:0;background:#E24B4A"></div></div>
+        <div class="corr-r" style="color:#E24B4A">-.197**</div>
+      </div>
+    </div>
+    <div class="corr-row">
+      <div class="corr-label">
+        <strong>AI主观熟练度 × 焦虑得分</strong>
+        p = .000 · 在0.01级别显著 **
+      </div>
+      <div class="corr-wrap">
+        <div class="corr-bar-bg"><div class="corr-bar" id="cb2" style="width:0;background:#E24B4A"></div></div>
+        <div class="corr-r" style="color:#E24B4A">-.238**</div>
+      </div>
+    </div>
+    <div class="corr-row">
+      <div class="corr-label">
+        <strong>每周AI使用时长 × AI主观熟练度</strong>
+        p = .000 · 两个AI变量高度相关
+      </div>
+      <div class="corr-wrap">
+        <div class="corr-bar-bg"><div class="corr-bar" id="cb3" style="width:0;background:#BA7517"></div></div>
+        <div class="corr-r" style="color:#BA7517">.761**</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>负相关——使用AI时间越长、熟练度越高的打工人，焦虑得分反而越低。但两个AI变量之间的相关高达 r=.761，它们各自独立的贡献需要分层回归来拆开。</p>
+  </div>
+
+  <p class="body">相关不等于因果，两个AI变量高度交织——<strong>真正需要回答的是：控制收入和工龄之后，AI使用行为对焦虑的独立净效应有多大？</strong></p>
+</div>
+</div>
+
+<div class="chapter-div wrap"><div class="cd-line"></div><div class="cd-text">CHAPTER TWO</div><div class="cd-line"></div></div>
+
+<!-- ═══ CHAPTER 2 ═══ -->
+<div class="wrap">
+<div class="section">
+  <div class="sec-tag">第二章 · 行业间方差分析</div>
+  <h2 class="sec-title">IT程序员比文案更焦虑？三行业均值几乎相同</h2>
+  <p class="body">按行业分组，对焦虑得分做单因素方差分析（One-Way ANOVA）。N=500，三组分别为行政通用管理型（n=164）、文科创意媒体型（n=185）、IT技术研发型（n=151）。</p>
+
+  <div class="anova-grid">
+    <div class="anova-card">
+      <div class="ac-industry">行政通用管理型 · n=164</div>
+      <div class="ac-mean">51.35</div>
+      <div class="ac-sd" style="color:#5a6a65">SD = <span style="color:#9a9690">8.308</span> &nbsp; 分布最集中</div>
+      <div class="ac-bar" style="width:60%"></div>
+    </div>
+    <div class="anova-card">
+      <div class="ac-industry">文科创意媒体型 · n=185</div>
+      <div class="ac-mean">51.57</div>
+      <div class="ac-sd" style="color:#5a6a65">SD = <span style="color:#9a9690">10.675</span></div>
+      <div class="ac-bar" style="width:61%"></div>
+    </div>
+    <div class="anova-card" style="border-color:#BA7517">
+      <div class="ac-industry" style="color:#BA7517">IT技术研发型 · n=151</div>
+      <div class="ac-mean">52.09</div>
+      <div class="ac-sd" style="color:#5a6a65">SD = <span style="color:#BA7517;font-weight:700">16.452 ▲</span> 内部分化最剧烈</div>
+      <div class="ac-bar" style="width:62%;background:#BA7517"></div>
+    </div>
+    <div class="anova-verdict">
+      <div>
+        <div style="font-family:Arial,sans-serif;font-size:10px;color:#5a6a65;letter-spacing:2px;margin-bottom:4px">ANOVA 结果</div>
+        <div class="av-f">F = .151</div>
+        <div style="font-family:Arial,sans-serif;font-size:13px;color:#1D9E75;margin-top:2px">p = .860 · 差异不显著</div>
+      </div>
+      <div class="av-desc">三行业焦虑均值差距不超过0.74分，完全在统计噪声范围内。<strong style="color:#c5c0b5">AI焦虑是全民症候，不是某个行业专属。</strong></div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p><strong>但方差齐性检验揭示了被均值掩盖的真相：</strong>Levene统计量=42.196，p=.000——各组内部方差显著不同。IT从业者的标准差（16.45）是行政管理型（8.31）的两倍，同一行业内，有人几乎不焦虑，有人极度焦虑。AI正在重写行业内部的分化逻辑。</p>
+  </div>
+</div>
+</div>
+
+<div class="chapter-div wrap"><div class="cd-line"></div><div class="cd-text">CHAPTER THREE · CORE</div><div class="cd-line"></div></div>
+
+<!-- ═══ CHAPTER 3 ═══ -->
+<div class="wrap">
+<div class="section">
+  <div class="sec-tag">第三章 · 分层回归 · 核心判决</div>
+  <h2 class="sec-title">控制收入学历之后——AI熟练度的独立净效应</h2>
+  <p class="body">两步分层回归：第一层（控制层）放入工龄、月薪、受教育程度；第二层加入每周AI使用时长和AI主观熟练度，观察增量解释力（ΔR²）。</p>
+
+  <div class="model-row">
+    <div class="model-card">
+      <div class="mc-tag">模型一 · 控制变量层</div>
+      <div class="mc-r2">R² = .068</div>
+      <div class="mc-delta" style="color:#5a6a65">F = 12.067，p &lt; .001</div>
+      <div class="mc-note">工龄、月薪、学历联合解释 6.8% 的焦虑方差</div>
+    </div>
+    <div class="model-card accent">
+      <div class="mc-tag">模型二 · 加入AI变量 ★</div>
+      <div class="mc-r2">R² = .121</div>
+      <div class="mc-delta">ΔR² = +.053 ★</div>
+      <div class="mc-note">AI变量额外解释 5.3%，增量在 p &lt; .001 显著，超越传统职业变量增量</div>
+    </div>
+  </div>
+
+  <p class="body" style="margin-top:28px">模型二中各变量标准化 Beta 系数（因变量：知识与失业焦虑感得分）：</p>
+
+  <div class="beta-section" id="betaBlock">
+    <div class="beta-item">
+      <div class="beta-meta">
+        <span class="beta-varname">AI主观熟练度（核心变量）</span>
+        <span class="beta-val" style="color:#1D9E75">β = -.193 ★ &nbsp; p = .003</span>
+      </div>
+      <div class="beta-track"><div class="beta-fill teal" data-w="67%"></div><div class="beta-label">-.193</div></div>
+    </div>
+    <div class="beta-item">
+      <div class="beta-meta">
+        <span class="beta-varname">月薪（千元）</span>
+        <span class="beta-val" style="color:#9a9690">β = -.181 &nbsp; p &lt; .001</span>
+      </div>
+      <div class="beta-track"><div class="beta-fill gray" data-w="63%"></div><div class="beta-label">-.181</div></div>
+    </div>
+    <div class="beta-item">
+      <div class="beta-meta">
+        <span class="beta-varname">工龄（年）</span>
+        <span class="beta-val" style="color:#9a9690">β = -.148 &nbsp; p = .001</span>
+      </div>
+      <div class="beta-track"><div class="beta-fill gray" data-w="52%"></div><div class="beta-label">-.148</div></div>
+    </div>
+    <div class="beta-item">
+      <div class="beta-meta">
+        <span class="beta-varname">受教育程度</span>
+        <span class="beta-val" style="color:#BA7517">β = +.085 &nbsp; p = .044</span>
+      </div>
+      <div class="beta-track"><div class="beta-fill amber" data-w="30%"></div><div class="beta-label">+.085</div></div>
+    </div>
+    <div class="beta-item">
+      <div class="beta-meta">
+        <span class="beta-varname">每周AI使用时长</span>
+        <span class="beta-val" style="color:#3a4a45">β = -.046 &nbsp; p = .481（不显著）</span>
+      </div>
+      <div class="beta-track"><div class="beta-fill muted" data-w="16%"></div><div class="beta-label" style="color:#3a4a45">-.046 ns</div></div>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>最关键发现：控制收入和工龄后，<strong>每周多刷几小时AI对焦虑毫无显著影响（β=-.046，p=.481）</strong>。真正降低焦虑的，是"我用得顺不顺手"这一主观感受（<strong>β=-.193，p=.003</strong>）。换算成白话：AI主观熟练度每提升1分（满分5分），焦虑量表得分预期下降约 1.97 分。</p>
+  </div>
+
+  <p class="body"><strong>共线性诊断：</strong>AI熟练度与使用时长的VIF约2.4，远低于警戒阈值10，但两变量存在中等共线性（r=.761），条件指数在维度5、6分别达10.5和13.4，系数估计稳定性弱于控制变量，结论需审慎解读。</p>
+
+  <div class="vif-block">
+    <div class="vif-row">
+      <div><div class="vif-name">AI主观熟练度</div><div class="vif-sub">容差 = .416</div></div>
+      <div style="text-align:right"><div class="vif-val" style="color:#1D9E75">2.403</div><div class="vif-ok" style="color:#0F6E56">可接受 ✓</div></div>
+    </div>
+    <div class="vif-row">
+      <div><div class="vif-name">每周AI使用时长</div><div class="vif-sub">容差 = .417</div></div>
+      <div style="text-align:right"><div class="vif-val" style="color:#1D9E75">2.397</div><div class="vif-ok" style="color:#0F6E56">可接受 ✓</div></div>
+    </div>
+    <div class="vif-row">
+      <div><div class="vif-name">工龄 / 月薪 / 学历</div><div class="vif-sub">容差 ≈ .991–.997</div></div>
+      <div style="text-align:right"><div class="vif-val" style="color:#1D9E75">≈ 1.0</div><div class="vif-ok" style="color:#0F6E56">无共线性 ✓</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="chapter-div wrap"><div class="cd-line"></div><div class="cd-text">CHAPTER FOUR · PORTRAITS</div><div class="cd-line"></div></div>
+
+<!-- ═══ CHAPTER 4 · PORTRAITS ═══ -->
+<div class="wrap">
+<div class="section">
+  <div class="sec-tag">第四章 · 打工人生存图鉴</div>
+  <h2 class="sec-title">四张打工人画像——你是哪种？</h2>
+  <p class="body">综合三步分析，把数据结论转化为四类可对号入座的职场人画像与行动建议。</p>
+
+  <div class="portraits">
+    <div class="portrait" style="border-color:#1D9E75">
+      <div class="portrait-icon" style="background:#0a1a14">🧩</div>
+      <div class="portrait-title">AI驾驭者</div>
+      <div class="portrait-desc">主观熟练度高，焦虑分低。不一定每天用10小时，但清楚知道"什么任务交给AI"。Beta效应最显著的那一群人。</div>
+      <div class="portrait-tag" style="background:#0a1a14;color:#1D9E75">焦虑风险：低</div>
+    </div>
+    <div class="portrait" style="border-color:#A32D2D">
+      <div class="portrait-icon" style="background:#1a0a0a">⏰</div>
+      <div class="portrait-title">时间消耗者</div>
+      <div class="portrait-desc">每周使用时长高，但熟练度感知弱。投入大量时间却没建立掌控感——使用时长的Beta不显著正是为这类人写的警示。</div>
+      <div class="portrait-tag" style="background:#1a0a0a;color:#E24B4A">焦虑风险：中高</div>
+    </div>
+    <div class="portrait" style="border-color:#BA7517">
+      <div class="portrait-icon" style="background:#1a1200">🎓</div>
+      <div class="portrait-title">高学历焦虑者</div>
+      <div class="portrait-desc">受教育程度的Beta为正（+.085），轻微正向——学历越高者的焦虑感微弱偏高。可能对"被替代"的认知更具体，也更敏感。</div>
+      <div class="portrait-tag" style="background:#1a1200;color:#EF9F27">焦虑风险：中</div>
+    </div>
+    <div class="portrait">
+      <div class="portrait-icon" style="background:#141420">💼</div>
+      <div class="portrait-title">资深稳定者</div>
+      <div class="portrait-desc">工龄长、月薪高的职场人焦虑显著更低（工龄β=-.148，月薪β=-.181）。物质积累和时间积累仍是AI时代最真实的缓冲垫。</div>
+      <div class="portrait-tag" style="background:#141420;color:#9a9690">焦虑风险：低</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ CONCLUSION ═══ -->
+<section class="conclusion">
+<div class="wrap">
+  <div class="sec-tag">记者手记 · 数据结论</div>
+  <h2 class="sec-title" style="margin-bottom:28px">四句话给打工人</h2>
+
+  <div class="findings">
+    <div class="finding">
+      <div class="f-num">01</div>
+      <div class="f-body"><strong>AI焦虑是全民底色，没有哪个行业更安全。</strong>三行业焦虑均值相差不超过0.74分，ANOVA F=.151，p=.860。等待某个"AI替代不了的行业"——数据告诉你，等不到。</div>
+    </div>
+    <div class="finding">
+      <div class="f-num">02</div>
+      <div class="f-body"><strong>时间不是解药，掌控感才是。</strong>控制收入和工龄后，每周多刷几小时AI对焦虑无显著影响（β=-.046，p=.481）；AI主观熟练度每提升1分，焦虑得分下降约1.97分（β=-.193，p=.003）。</div>
+    </div>
+    <div class="finding">
+      <div class="f-num">03</div>
+      <div class="f-body"><strong>收入和资历依然是最稳的锚。</strong>月薪（β=-.181）、工龄（β=-.148）的保护效应与AI熟练度相当——物质积累和时间积累，仍是焦虑的真实缓冲垫。AI没有废掉"资深"的价值，它只是让资深需要重新定义。</div>
+    </div>
+    <div class="finding">
+      <div class="f-num">04</div>
+      <div class="f-body"><strong>IT内部分化最剧烈，需警惕"赢家通吃"。</strong>IT从业者SD=16.45，是行政型的两倍，Levene检验p=.000。AI正在撕裂IT行业，精通者与焦虑者之间的鸿沟或将持续扩大。</div>
+    </div>
+  </div>
+
+  <div class="pullquote" style="margin-top:32px">
+    <p>这组数据最反直觉的地方在于：打开AI的次数越多，并不能让你感到安全；<strong>但当你真正学会用它的那一刻，焦虑就会开始消退。学会，才是AI时代最好的避雷针。</strong></p>
+  </div>
+</div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+<div class="wrap">
+  <div class="footer-text">
+    数据来源：职场生存数据集（N=500，文件：职场生存数据集.sav）<br>
+    统计工具：IBM SPSS Statistics<br>
+    分析方法：皮尔逊积矩相关检验（双尾）· 单因素ANOVA（含Levene方差齐性检验）· 分层多元线性回归（Enter法，两步）· VIF共线性诊断<br>
+    因变量：知识与失业焦虑感得分（0–100分）&nbsp;|&nbsp;
+    第一层控制变量：工龄、月薪、受教育程度&nbsp;|&nbsp;
+    第二层核心变量：每周AI使用时长、AI主观熟练度
+  </div>
+</div>
+</footer>
+
+<script>
+(function(){
+  function countTo(el, target, duration, decimals, prefix){
+    prefix = prefix || '';
+    var start = 0, inc = target / (duration / 16);
+    var t = setInterval(function(){
+      start = Math.min(start + inc, target);
+      el.textContent = prefix + start.toFixed(decimals);
+      if(start >= target) clearInterval(t);
+    }, 16);
+  }
+
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      countTo(document.getElementById('h1'), 0.238, 1600, 3, '-');
+      setTimeout(function(){ countTo(document.getElementById('h2'), 0.053, 1400, 3, '+'); }, 400);
+      setTimeout(function(){ countTo(document.getElementById('h3'), 0.193, 1400, 3, '-'); }, 700);
+    }, 300);
+
+    var cb_data = [
+      ['cb1', 19.7, '#E24B4A'],
+      ['cb2', 23.8, '#E24B4A'],
+      ['cb3', 76.1, '#BA7517']
+    ];
+    var corrObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        cb_data.forEach(function(d, i){
+          setTimeout(function(){
+            var el = document.getElementById(d[0]);
+            if(el){ el.style.transition = 'width 1.2s cubic-bezier(.16,1,.3,1)'; el.style.width = d[1] + '%'; }
+          }, i * 160);
+        });
+        corrObs.disconnect();
+      });
+    }, {threshold: 0.3});
+    var cb = document.getElementById('corrBlock');
+    if(cb) corrObs.observe(cb);
+
+    var barObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.querySelectorAll('.beta-fill').forEach(function(f){
+          f.style.transition = 'width 1.5s cubic-bezier(.16,1,.3,1)';
+          f.style.width = f.getAttribute('data-w');
+        });
+        barObs.unobserve(e.target);
+      });
+    }, {threshold: 0.2});
+    var bb = document.getElementById('betaBlock');
+    if(bb) barObs.observe(bb);
+  });
+})();
+</script>
+</body>
+</html>
